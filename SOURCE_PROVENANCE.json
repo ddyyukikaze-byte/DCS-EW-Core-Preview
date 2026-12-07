@@ -1,0 +1,58 @@
+[
+  {
+    "path": "src/ea_management/util.lua",
+    "source": "src/ea_management/util.lua",
+    "sha256": "1a19e4cf6fb73d92d138fcc2e9914810c8a11d8934801f0ecb3b7f2aa6ba891e",
+    "origin": "unchanged selected project source",
+    "license": "Final source license pending; publication is not an open-source license grant."
+  },
+  {
+    "path": "src/ewms/client_sensor_fusion.lua",
+    "source": "src/ewms/client_sensor_fusion.lua",
+    "sha256": "d7c372a974aba435bcc9bdce06cca5d6392feeea51170df65f6ee335e14e45ed",
+    "origin": "unchanged selected project source",
+    "license": "Final source license pending; publication is not an open-source license grant."
+  },
+  {
+    "path": "src/ewms/client_auto_tasks.lua",
+    "source": "src/ewms/client_auto_tasks.lua",
+    "sha256": "9b5adc3dd08587e187f6ef59ebc3dc398eb5bd2fc2a5c74de5b90e4ec4846b4b",
+    "origin": "unchanged selected project source",
+    "license": "Final source license pending; publication is not an open-source license grant."
+  },
+  {
+    "path": "src/sensor_api.lua",
+    "source": "src/sensor_api.lua",
+    "sha256": "b311d00bcf00e219a6297512fe00cd6c8bd227e9ec51ee6ba555fa96f75a5870",
+    "origin": "unchanged source-review scaffold or synthetic example",
+    "license": "Final source license pending; publication is not an open-source license grant."
+  },
+  {
+    "path": "examples/custom_aircraft.lua",
+    "source": "examples/custom_aircraft.lua",
+    "sha256": "828b69b05e179c45f3a73abe26eb886a5215e3d31d099b9c0e3fa62c5bce2c8b",
+    "origin": "unchanged source-review scaffold or synthetic example",
+    "license": "Final source license pending; publication is not an open-source license grant."
+  },
+  {
+    "path": "tests/developer.lua",
+    "source": "tests/developer.lua",
+    "sha256": "2c239098e97a8635597dda9f280cff41d228c36ae3a148b158d6239123d46203",
+    "origin": "unchanged source-review scaffold or synthetic example",
+    "license": "Final source license pending; publication is not an open-source license grant."
+  },
+  {
+    "path": "tools/run_example.py",
+    "source": "tools/run_example.py",
+    "sha256": "c538a7df904848b52f58de53dcb424fb8c05bbd9bec02d5b2d15e84c4d929f52",
+    "origin": "unchanged source-review scaffold or synthetic example",
+    "license": "Final source license pending; publication is not an open-source license grant."
+  },
+  {
+    "path": "requirements-dev.txt",
+    "source": "requirements-dev.txt",
+    "sha256": "8603b557bdd3de8ac2f5715290baa3db437ca8663d12aec447109998208da53d",
+    "origin": "unchanged source-review scaffold or synthetic example",
+    "license": "Final source license pending; publication is not an open-source license grant."
+  }
+]

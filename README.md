@@ -4,7 +4,7 @@
 
 [简体中文](README.zh-CN.md) · [Publication scope](PUBLICATION-NOTICE.md)
 
-> Source code, interface documentation and tests are still being organized, checked for redistribution rights and reviewed to remove sensitive or potentially dangerous information. Necessary files will be added in stages once those checks are complete. This preview contains project descriptions and conceptual diagrams only; it is not a complete runnable EW core or an installable aircraft MOD. No source-code release date is committed.
+> Source code, interface documentation and tests are still being organized, checked for redistribution rights and reviewed to remove sensitive or potentially dangerous information. Necessary files will be added in stages once those checks are complete. This preview contains selected Lua support components, a synthetic example, offline checks, project descriptions and conceptual diagrams; it is not a complete runnable EW core or an installable aircraft MOD. No source-code release date is committed.
 
 ## The main contribution
 
@@ -19,7 +19,7 @@ A behavior-script example tells an AI which action to perform. The perception-la
 - **Full development build:** perception-layer effects and native downstream interactions have been exercised in DCS. This does not establish correctness across all versions, targets or multiplayer configurations.
 - **Architecture:** the EW core has been separated from its first aircraft application, EA-18G. Modular boundaries support separate maintenance; complete cross-aircraft integration is not being promised in this preview.
 - **Supporting avionics:** RWR/ES information handling, sensor fusion and automated management support the aircraft workflow. Sensor fusion is not presented as unique to this project or its principal contribution.
-- **This distribution:** original descriptive text and conceptual diagrams only. Source modules, developer examples and tests remain under review.
+- **This distribution:** selected Lua support modules, a synthetic example and offline checks are now available. See the [source preview and run instructions](docs/CODE-PREVIEW.md). The actual perception-effect backend is not included; additional files remain under review.
 
 ## Observed game interaction
 
@@ -27,7 +27,7 @@ During the continuous-electronic-attack R118 trial, a red R-77 lost lock on the 
 
 ## What will be added
 
-After reviewing provenance, redistribution rights, and sensitive or potentially dangerous information, necessary source files, interface explanations, synthetic-data examples, tests and compatibility notes will be added in stages. The objective is a developer entry point that explains what the released components do, how to run their examples and which game adapters remain unavailable. Their publication is pending review, not completed by this preview.
+After reviewing provenance, redistribution rights, and sensitive or potentially dangerous information, additional source files, interface explanations, synthetic-data examples, tests and compatibility notes will be added in stages. The objective is a developer entry point that explains what the released components do, how to run their examples and which game adapters remain unavailable. Publication of additional files remains pending review.
 
 EA-18G is the first aircraft application. A downloadable MOD must wait for separation of CJS and other restricted content. No CJS assets, DCS official files, native game adapters, binaries, raw logs or gameplay recordings are included here. The final source-code license remains undecided.
 
