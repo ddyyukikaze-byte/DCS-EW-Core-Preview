@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1600" viewBox="0 0 1100 1600" role="img">
+<title>两种电子战仿真架构的区别</title>
+<desc>Conceptual architecture comparison, with module descriptions and labeled transitions. Historical cases are documented separately.</desc>
+<rect width="1100" height="1600" fill="#f7f9fc"/>
+<text x="550" y="52" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="32" fill="#172940" font-weight="600">两种电子战仿真架构的区别</text>
+<text x="550" y="105" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="24" fill="#52677f">行为脚本式电子战（概念示例）</text>
+<rect x="160" y="140" width="780" height="88" rx="14" fill="#eeeeef" stroke="#b2b7be" stroke-width="2"/>
+<text x="550.0" y="174" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">发动电子战</text>
+<text x="550.0" y="205" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">玩家启用系统或任务条件满足，开始施加电子战效果</text>
+<polyline points="550,228 550,255" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,255 545.205744613958,246.22417438109628 554.794255386042,246.22417438109628" fill="#728398"/>
+<text x="800" y="249" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#63768b">触发响应脚本</text>
+<rect x="160" y="258" width="780" height="88" rx="14" fill="#eeeeef" stroke="#b2b7be" stroke-width="2"/>
+<text x="550.0" y="292" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">预设行为脚本</text>
+<text x="550.0" y="323" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">作者预先规定目标应该采取什么动作</text>
+<polyline points="550,346 550,373" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,373 545.205744613958,364.22417438109625 554.794255386042,364.22417438109625" fill="#728398"/>
+<text x="800" y="367" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#63768b">交付预设动作</text>
+<rect x="160" y="376" width="780" height="88" rx="14" fill="#eeeeef" stroke="#b2b7be" stroke-width="2"/>
+<text x="550.0" y="410" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">AI 执行指定行为</text>
+<text x="550.0" y="441" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">AI 按脚本交付的动作指令响应</text>
+<polyline points="550,464 550,491" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,491 545.205744613958,482.22417438109625 554.794255386042,482.22417438109625" fill="#728398"/>
+<text x="800" y="485" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#63768b">形成预期响应</text>
+<rect x="160" y="494" width="780" height="88" rx="14" fill="#eeeeef" stroke="#b2b7be" stroke-width="2"/>
+<text x="550.0" y="528" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">预设仿真结果</text>
+<text x="550.0" y="559" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">这套响应脚本规定了期望出现的行为</text>
+<polyline points="65,625 1035,625" stroke="#d0d8e3" stroke-width="2" fill="none"/>
+<text x="550" y="669" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="29" fill="#247b73" font-weight="600">本项目：感知层电子战攻击</text>
+<text x="550" y="703" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="20" fill="#4c6279">作用于游戏感知信息，后续行为交由 DCS 原有系统产生</text>
+<rect x="120" y="750" width="860" height="100" rx="14" fill="#e9eef6" stroke="#7b90ad" stroke-width="2"/>
+<text x="550.0" y="784" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">发动电子战</text>
+<text x="550.0" y="815" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">玩家启用系统或任务条件满足，开始施加电子战效果</text>
+<polyline points="550,850 550,891" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,891 545.205744613958,882.2241743810963 554.794255386042,882.2241743810963" fill="#728398"/>
+<text x="810" y="878" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">提出攻击请求</text>
+<rect x="120" y="895" width="860" height="100" rx="14" fill="#d4efea" stroke="#25a799" stroke-width="2"/>
+<text x="550.0" y="929" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">感知层电子战攻击核心</text>
+<text x="550.0" y="960" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">通过效果适配层改变游戏感知输入，不预写最终响应</text>
+<polyline points="550,995 550,1036" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,1036 545.205744613958,1027.2241743810962 554.794255386042,1027.2241743810962" fill="#728398"/>
+<text x="810" y="1023" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">改变游戏感知信息</text>
+<rect x="120" y="1040" width="860" height="100" rx="14" fill="#e9eef6" stroke="#7b90ad" stroke-width="2"/>
+<text x="550.0" y="1074" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">DCS 原有决策与导引逻辑</text>
+<text x="550.0" y="1105" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">在改变后的感知条件下继续选择目标、决策和导引</text>
+<polyline points="550,1140 550,1181" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,1181 545.205744613958,1172.2241743810962 554.794255386042,1172.2241743810962" fill="#728398"/>
+<text x="810" y="1168" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">运行原有行为逻辑</text>
+<rect x="120" y="1185" width="860" height="100" rx="14" fill="#e0eee6" stroke="#68a382" stroke-width="2"/>
+<text x="550.0" y="1219" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">动态游戏结果</text>
+<text x="550.0" y="1250" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">游戏系统产生后续行为，无需为每种结果预写响应</text>
+<text x="550" y="1368" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="23" fill="#386d75" font-weight="600">读图要点：两种方式改变的对象不同</text>
+<text x="210" y="1408" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#273f58" font-weight="600">对比项</text>
+<text x="535" y="1408" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#273f58" font-weight="600">行为脚本示例</text>
+<text x="895" y="1408" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#273f58" font-weight="600">本项目感知层架构</text>
+<polyline points="70,1462 1030,1462" stroke="#d6dce4" stroke-width="2" fill="none"/>
+<text x="210" y="1450" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">主要改变什么</text>
+<text x="535" y="1450" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">AI 接到的动作指令</text>
+<text x="895" y="1450" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">游戏系统处理的感知信息</text>
+<polyline points="70,1501 1030,1501" stroke="#d6dce4" stroke-width="2" fill="none"/>
+<text x="210" y="1489" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">后续行为由谁产生</text>
+<text x="535" y="1489" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">预设响应脚本规定</text>
+<text x="895" y="1489" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">DCS 原有决策与导引逻辑</text>
+<polyline points="70,1540 1030,1540" stroke="#d6dce4" stroke-width="2" fill="none"/>
+<text x="210" y="1528" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">主要工程价值</text>
+<text x="535" y="1528" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">定义明确的场景响应</text>
+<text x="895" y="1528" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">减少对预设行为的耦合</text>
+<text x="550" y="1580" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="18" fill="#63768b">完整开发架构的概念示意；当前仓库源码子集不含原生效果后台。</text>
+</svg>

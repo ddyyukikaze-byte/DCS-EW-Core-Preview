@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1600" viewBox="0 0 1100 1600" role="img">
+<title>Two electronic-warfare simulation architectures</title>
+<desc>Conceptual architecture comparison, with module descriptions and labeled transitions. Historical cases are documented separately.</desc>
+<rect width="1100" height="1600" fill="#f7f9fc"/>
+<text x="550" y="52" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="32" fill="#172940" font-weight="600">Two electronic-warfare simulation architectures</text>
+<text x="550" y="105" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="24" fill="#52677f">Behavior-script EW (conceptual example)</text>
+<rect x="160" y="140" width="780" height="88" rx="14" fill="#eeeeef" stroke="#b2b7be" stroke-width="2"/>
+<text x="550.0" y="174" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">Initiate electronic attack</text>
+<text x="550.0" y="205" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">The player enables EW, or a mission condition starts its effects.</text>
+<polyline points="550,228 550,255" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,255 545.205744613958,246.22417438109628 554.794255386042,246.22417438109628" fill="#728398"/>
+<text x="800" y="249" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#63768b">Trigger the handler</text>
+<rect x="160" y="258" width="780" height="88" rx="14" fill="#eeeeef" stroke="#b2b7be" stroke-width="2"/>
+<text x="550.0" y="292" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">Preset behavior script</text>
+<text x="550.0" y="323" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">The author specifies how the target should act.</text>
+<polyline points="550,346 550,373" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,373 545.205744613958,364.22417438109625 554.794255386042,364.22417438109625" fill="#728398"/>
+<text x="800" y="367" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#63768b">Submit prescribed actions</text>
+<rect x="160" y="376" width="780" height="88" rx="14" fill="#eeeeef" stroke="#b2b7be" stroke-width="2"/>
+<text x="550.0" y="410" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">AI performs assigned behavior</text>
+<text x="550.0" y="441" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">The AI receives and follows the scripted action instructions.</text>
+<polyline points="550,464 550,491" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,491 545.205744613958,482.22417438109625 554.794255386042,482.22417438109625" fill="#728398"/>
+<text x="800" y="485" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#63768b">Produce the scripted response</text>
+<rect x="160" y="494" width="780" height="88" rx="14" fill="#eeeeef" stroke="#b2b7be" stroke-width="2"/>
+<text x="550.0" y="528" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">Prescribed response</text>
+<text x="550.0" y="559" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">The handler defines the behavior expected in this scenario.</text>
+<polyline points="65,625 1035,625" stroke="#d0d8e3" stroke-width="2" fill="none"/>
+<text x="550" y="669" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="29" fill="#247b73" font-weight="600">This project: perception-layer electronic attack</text>
+<text x="550" y="703" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="20" fill="#4c6279">Change game perception inputs; let native DCS systems produce subsequent behavior.</text>
+<rect x="120" y="750" width="860" height="100" rx="14" fill="#e9eef6" stroke="#7b90ad" stroke-width="2"/>
+<text x="550.0" y="784" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">Initiate electronic attack</text>
+<text x="550.0" y="815" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">The player enables EW, or a mission condition starts its effects.</text>
+<polyline points="550,850 550,891" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,891 545.205744613958,882.2241743810963 554.794255386042,882.2241743810963" fill="#728398"/>
+<text x="810" y="878" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">Submit the attack request</text>
+<rect x="120" y="895" width="860" height="100" rx="14" fill="#d4efea" stroke="#25a799" stroke-width="2"/>
+<text x="550.0" y="929" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">Perception-layer electronic-attack core</text>
+<text x="550.0" y="960" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">An effect adapter changes game perception inputs, without scripting the final response.</text>
+<polyline points="550,995 550,1036" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,1036 545.205744613958,1027.2241743810962 554.794255386042,1027.2241743810962" fill="#728398"/>
+<text x="810" y="1023" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">Change game perception</text>
+<rect x="120" y="1040" width="860" height="100" rx="14" fill="#e9eef6" stroke="#7b90ad" stroke-width="2"/>
+<text x="550.0" y="1074" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">DCS native decisions and guidance</text>
+<text x="550.0" y="1105" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">Native systems continue selecting targets and guiding under the changed information.</text>
+<polyline points="550,1140 550,1181" stroke="#728398" stroke-width="2" fill="none"/>
+<polygon points="550,1181 545.205744613958,1172.2241743810962 554.794255386042,1172.2241743810962" fill="#728398"/>
+<text x="810" y="1168" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">Run native behavior logic</text>
+<rect x="120" y="1185" width="860" height="100" rx="14" fill="#e0eee6" stroke="#68a382" stroke-width="2"/>
+<text x="550.0" y="1219" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="26" fill="#172940" font-weight="600">Dynamic game outcomes</text>
+<text x="550.0" y="1250" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#4c6279">Subsequent behavior comes from the simulator, without a response script for every result.</text>
+<text x="550" y="1368" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="23" fill="#386d75" font-weight="600">Reading the diagram: what each architecture changes</text>
+<text x="210" y="1408" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#273f58" font-weight="600">Comparison</text>
+<text x="535" y="1408" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#273f58" font-weight="600">Behavior-script example</text>
+<text x="895" y="1408" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="19" fill="#273f58" font-weight="600">Perception-layer design</text>
+<polyline points="70,1462 1030,1462" stroke="#d6dce4" stroke-width="2" fill="none"/>
+<text x="210" y="1450" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">What is changed</text>
+<text x="535" y="1450" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">AI action instructions</text>
+<text x="895" y="1450" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">Perception information</text>
+<polyline points="70,1501 1030,1501" stroke="#d6dce4" stroke-width="2" fill="none"/>
+<text x="210" y="1489" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">Who produces behavior</text>
+<text x="535" y="1489" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">Prescribed response handler</text>
+<text x="895" y="1489" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">Native DCS systems</text>
+<polyline points="70,1540 1030,1540" stroke="#d6dce4" stroke-width="2" fill="none"/>
+<text x="210" y="1528" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">Engineering value</text>
+<text x="535" y="1528" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">Define a specific response</text>
+<text x="895" y="1528" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17" fill="#4c6279">Reduce preset-response coupling</text>
+<text x="550" y="1580" text-anchor="middle" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="18" fill="#63768b">Full development concept; the distributed source subset excludes the native effect backend.</text>
+</svg>
