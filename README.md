@@ -4,7 +4,7 @@
 
 [简体中文](README.zh-CN.md) · [Publication scope](PUBLICATION-NOTICE.md)
 
-> Source code, interface documentation and tests are still being organized, checked for redistribution rights and reviewed to remove sensitive information. Necessary files will be added in stages once those checks are complete. This preview contains project descriptions and conceptual diagrams only; it is not a complete runnable EW core or an installable aircraft MOD. No source-code release date is committed.
+> Source code, interface documentation and tests are still being organized, checked for redistribution rights and reviewed to remove sensitive or potentially dangerous information. Necessary files will be added in stages once those checks are complete. This preview contains project descriptions and conceptual diagrams only; it is not a complete runnable EW core or an installable aircraft MOD. No source-code release date is committed.
 
 ## The main contribution
 
@@ -27,7 +27,7 @@ During the continuous-electronic-attack R118 trial, a red R-77 lost lock on the 
 
 ## What will be added
 
-After provenance, redistribution and privacy review, necessary source files, interface explanations, synthetic-data examples, tests and compatibility notes will be added in stages. The objective is a developer entry point that explains what the released components do, how to run their examples and which game adapters remain unavailable. Their publication is pending review, not completed by this preview.
+After reviewing provenance, redistribution rights, and sensitive or potentially dangerous information, necessary source files, interface explanations, synthetic-data examples, tests and compatibility notes will be added in stages. The objective is a developer entry point that explains what the released components do, how to run their examples and which game adapters remain unavailable. Their publication is pending review, not completed by this preview.
 
 EA-18G is the first aircraft application. A downloadable MOD must wait for separation of CJS and other restricted content. No CJS assets, DCS official files, native game adapters, binaries, raw logs or gameplay recordings are included here. The final source-code license remains undecided.
 
