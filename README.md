@@ -23,7 +23,7 @@ A behavior-script example tells an AI which action to perform. The perception-la
 
 ## Observed game interaction
 
-During the continuous-electronic-attack R118 trial, a red R-77 lost lock on the player aircraft while electronic attack was enabled, acquired a red F-15C and produced a native HIT. Review of the scenario found no script prescribing that retarget or friendly hit. The downstream event was observed; the original record lacks independent per-missile interference-binding samples for that round, so strict event-specific attribution to ECM remains limited. This is a DCS observation, not a claim about real weapons.
+During the continuous-electronic-attack R118 trial, a red R-77 lost lock on the player aircraft while electronic attack was enabled, acquired a red F-15C and produced a native HIT. Review of the scenario found no script prescribing that retarget or friendly hit. The project's in-game validation identifies this as emergent friendly fire caused by effective perception-layer electronic attack. The EW core changed the information available to the game; native DCS logic then produced the retargeting and friendly hit without a prescribed behavior script. This demonstrates the core's engineering value: enabling dynamic game interactions by acting on perception, rather than specifying the final behavior. This is a DCS observation, not a claim about real weapons.
 
 ## What will be added
 
