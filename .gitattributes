@@ -9,9 +9,11 @@ requirements-dev.txt -text
 *.svg text eol=lf
 README*.md text eol=lf
 docs/*.md text eol=lf
-examples/frame_replay.lua text eol=lf
+tests/frame_replay.lua text eol=lf
 tests/frames.lua text eol=lf
 *.yml text eol=lf
 tools/check_preview.py text eol=lf
-examples/backend_boundary.lua text eol=lf
-tests/backend_boundary.lua text eol=lf
+examples/backend_trace.lua text eol=lf
+tests/project_backend.lua text eol=lf
+tests/backend_contracts.lua text eol=lf
+SOURCE_PROVENANCE.json text eol=lf

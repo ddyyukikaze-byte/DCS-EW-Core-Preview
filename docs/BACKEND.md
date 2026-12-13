@@ -41,25 +41,46 @@ These responsibilities come from development records across different builds. Th
 
 For example, a request count falling from three to zero establishes only that the local example stopped producing plans. Confirming withdrawal in the development build requires evidence from the executor. Attributing a specific game event requires a further link.
 
-## 3. What an unscripted result means in code
+## 3. Three backend implementations you can run
 
-The following notation describes data dependencies. It is independent of the simulator's internal function signatures. Let `S` denote prior game state, `I` the information actually consumed on a frame and `F` the existing update function.
+The [offline trace](../examples/backend_trace.lua) calls three modules independently. A snapshot row cannot stand in for an authorized request. Connecting the three directly would omit the development build's management layer.
+
+### When a delimiter is part of an identifier
+
+The [identity module](../src/ewms/task_identity.lua) encodes two fields in `scope` and appends a function identifier in `effect`. Each string is encoded as its byte length, a colon and its raw bytes. Lua 5.1 counts string bytes with `#`. An empty string becomes `0:` and a missing field becomes `-`.
+
+Joining either regression input with colons alone produces `a:b:c:EA01`. The module produces two different keys.
 
 ```text
-baseline    S₁ = F(S₀, I₀)
-variant     S₂ = F(S₀, I₁)
+KEY_1=3:a:b1:c4:EA01
+KEY_2=1:a3:b:c4:EA01
 ```
 
-The same function consumes both inputs. Even if the inputs differ, the two resulting states can agree on the metric of interest. Directly scheduling the final event would bypass that question. The presence of Lua, scenario scripts or initial conditions alone says little about whether a particular outcome was prescribed.
+The first key begins with three bytes for `a:b`, then one for `c`. The second begins with one for `a`, then three for `b:c`. Additional tests cover multibyte strings and missing fields. A key establishes identity only.
 
-The [minimal counterexample](../examples/backend_boundary.lua) uses abstract tokens with no physical meaning. Both runs substitute B for A. The same consumer counts total and distinct tokens.
+### Fitting a snapshot into a fixed capacity
 
-| Prior history | Baseline A | Variant B | Distinct count |
-| --- | --- | --- | --- |
-| A | A, A | A, B | 1 → 2 |
-| A, B | A, B, A | A, B, B | 2 → 2 |
+The [selector](../src/ewms/snapshot_selection.lua) takes a dense array and a limit. It validates keys, field types and ID uniqueness. It then partitions the array by the supplied `valid` flag while preserving order within each group. The producer determines validity upstream.
 
-The same input change has different consequences. [Independent checks](../tests/backend_boundary.lua) also cover a reversed difference, identical inputs and unchanged history. This is a software counterexample only. It implements no EW effect or simulated DCS interface.
+The [project regression](../tests/project_backend.lua) puts four current records after 260 history records. Taking the first 256 entries would lose all four current rows. Instead, rows 261–264 come first, followed by rows 1–252. Rows 253–260 are omitted.
+
+```text
+INPUT=264 KEPT=256 OMITTED=8 FIRST=history:261
+```
+
+If current rows alone exceed the limit, selection fails explicitly. The input array is left intact. Row references are shared, so consumers should treat them as read-only. The two passes take expected O(n) time and O(n) extra space.
+
+### When the same request expires
+
+The [intent codec](../src/ewms/client_intent_protocol.lua) serializes an explicit set of fields including session, generation, sequence, time and a request list. It carries no local billing, thermal state or result fields. Duplicate entries and trailing fields are rejected.
+
+The [source-review test](../tests/project_backend.lua) encodes once and reads the same bytes at two times. One record decodes before expiry. At the exact expiry time the decoder returns `nil`.
+
+```text
+DECODED=1 AT_EXPIRY=nil
+```
+
+The decoder checks data and time. It keeps no previous sequence number and does not authenticate the sender. Successful decoding, host acceptance and an actual simulation change each require separate evidence. The public modules supply no receipt for the latter two.
 
 ## 4. Reviewing R118
 

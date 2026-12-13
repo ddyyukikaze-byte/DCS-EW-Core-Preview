@@ -54,5 +54,37 @@
     "sha256": "8603b557bdd3de8ac2f5715290baa3db437ca8663d12aec447109998208da53d",
     "origin": "unchanged source-review scaffold or synthetic example",
     "license": "Final source license pending; publication is not an open-source license grant."
+  },
+  {
+    "path": "src/ewms/task_identity.lua",
+    "source": "src/ewms/task_identity.lua",
+    "sha256": "0f85ed16df9a6c36c6906b75f53727818684ff688e7166ed5f1ba046121d29cd",
+    "origin": "Project creation patch and source-review copy match the original module byte for byte.",
+    "license": "Final source license pending; publication is not an open-source license grant."
+  },
+  {
+    "path": "src/ewms/client_intent_protocol.lua",
+    "source": "src/ewms/client_intent_protocol.lua",
+    "sha256": "8d83b9d1af4dcfb6139a048da2f36ba5c4e5cb91df6b11e934ac44c42c5bb984",
+    "origin": "Project creation patch and source-review copy match the original module byte for byte.",
+    "license": "Final source license pending; publication is not an open-source license grant."
+  },
+  {
+    "path": "src/ewms/snapshot_selection.lua",
+    "source": "src/ewms/es_public_codec.lua",
+    "sha256": "f797a3ced99530a2c91e500ab69cf49d261b3d9c0a4e79c4ddd385b75bf67084",
+    "origin": "Extract of project-authored helpers and M.select. Module header, limits table and return wrapper adapted for standalone use.",
+    "license": "Final source license pending; publication is not an open-source license grant.",
+    "source_lines": [
+      [
+        3,
+        4
+      ],
+      [
+        22,
+        37
+      ]
+    ],
+    "excerpt_sha256": "ca143878c465bc4991dd125ff1b7632c569f42fa9c835737772ec8a7dc96141c"
   }
 ]

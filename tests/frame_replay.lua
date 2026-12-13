@@ -1,4 +1,4 @@
--- Replay independent input snapshots. All identifiers and times are synthetic.
+-- Input fixture for tests/frames.lua. All identifiers and times are synthetic.
 local api = assert(loadfile('src/sensor_api.lua'))('src/')
 local ownId = 'DEMO'
 local function sample(time)

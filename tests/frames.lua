@@ -6,7 +6,7 @@ local function check(ok, message)
     count = count + 1
 end
 
-local replay = assert(loadfile('examples/frame_replay.lua'))()
+local replay = assert(loadfile('tests/frame_replay.lua'))()
 local statuses = {'ABSENT', 'UNKNOWN', 'ABSENT', 'UNKNOWN', 'ABSENT'}
 check(#replay == #statuses, 'replay length')
 for i, expected in ipairs(statuses) do

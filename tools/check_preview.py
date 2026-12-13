@@ -23,8 +23,14 @@ def verify_sources(root):
         path = root / name
         if not path.is_file():
             raise SystemExit(f"Missing source: {name}")
-        if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+        content = path.read_bytes()
+        if hashlib.sha256(content).hexdigest() != record["sha256"]:
             raise SystemExit(f"SHA-256 mismatch: {name} (check edits and Git line endings)")
+        if name == "src/ewms/snapshot_selection.lua":
+            # The standalone module has a two-line header and a final return.
+            excerpt = b"".join(content.splitlines(keepends=True)[2:-1])
+            if hashlib.sha256(excerpt).hexdigest() != record["excerpt_sha256"]:
+                raise SystemExit(f"Source excerpt mismatch: {name}")
     print(f"PROVENANCE_OK={len(records)}", flush=True)
 
 
@@ -41,7 +47,8 @@ def main():
     verify_sources(ROOT)
     run("tests/developer.lua")
     run("tests/frames.lua")
-    run("tests/backend_boundary.lua")
+    run("tests/project_backend.lua")
+    run("tests/backend_contracts.lua")
     print("PREVIEW_CHECKS_PASSED")
 
 

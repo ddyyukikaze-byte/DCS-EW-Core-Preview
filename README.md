@@ -4,6 +4,24 @@
 
 **Non-scripted refers to the outcome.** The development build still uses Lua to organize requests. A separate effect adapter acts on information consumed by the simulator. DCS retains control of subsequent behavior. An identical request can accompany different results, including no observable change.
 
+## Start with the project regressions
+
+Follow [one offline trace](examples/backend_trace.lua), the [three implementation walkthroughs](docs/BACKEND.md) and the [original project cases](tests/project_backend.lua). The trace runs the project modules on synthetic data without DCS.
+
+| Engineering question | Source | Reproducible result |
+| --- | --- | --- |
+| What if an ID already contains a colon? | [Task identity](src/ewms/task_identity.lua) | Byte lengths distinguish `a:b + c` from `a + b:c`. |
+| How do 264 rows fit into 256 slots? | [Snapshot selection](src/ewms/snapshot_selection.lua) | All four current rows survive and eight history rows are omitted. |
+| Can an expired request still be decoded? | [One-way intent codec](src/ewms/client_intent_protocol.lua) | The same bytes decode while valid and return `nil` at expiry. |
+
+Run from the repository root with Python and Lupa's Lua 5.1 runtime.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python tools/run_example.py backend_trace.lua
+python tools/check_preview.py
+```
+
 ## From request to game event
 
 | Stage | Responsibility | Public material |
@@ -13,7 +31,7 @@
 | Simulation effect | The native adapter connects to game perception while preserving downstream DCS processing | Architecture only. The native adapter is excluded. |
 | Observation | Record game events independently and check the scenario for prescribed outcomes | Historical R118 case below |
 
-Follow the public code to [`backend:submit`](examples/custom_aircraft.lua). The example receives three plans on its first tick and returns `UNAVAILABLE` with `applied=0`. Neither a plan count nor a change in a local snapshot establishes that DCS consumed different information.
+The separate planning example stops at [`backend:submit`](examples/custom_aircraft.lua). The example receives three plans on its first tick and returns `UNAVAILABLE` with `applied=0`. Neither a plan count nor a change in a local snapshot establishes that DCS consumed different information.
 
 **[Read the backend design and implementation boundaries →](docs/BACKEND.md)**
 
