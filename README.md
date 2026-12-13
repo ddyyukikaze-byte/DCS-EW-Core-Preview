@@ -2,6 +2,11 @@
 
 [简体中文](README.zh-CN.md) · [Backend design](docs/BACKEND.md) · [Source and evidence](docs/CODE-PREVIEW.md) · [Publication notice](PUBLICATION-NOTICE.md)
 
+> [!NOTE]
+> **This repository is a public preview.** It currently includes selected backend source files, examples and offline tests. The complete runnable EW core is not included.
+>
+> We are preparing the remaining source files, interface documentation and tests. For each item, we check its origin and redistribution rights and conduct a safety review to remove sensitive or potentially harmful material. **We will publish cleared material in stages.** No release date has been set. See the [publication notice](PUBLICATION-NOTICE.md).
+
 **Non-scripted refers to the outcome.** The development build still uses Lua to organize requests. A separate effect adapter acts on information consumed by the simulator. DCS retains control of subsequent behavior. An identical request can accompany different results, including no observable change.
 
 ## Start with the project regressions
