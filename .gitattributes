@@ -14,3 +14,7 @@ tests/frames.lua text eol=lf
 *.yml text eol=lf
 *.html text eol=lf
 tools/check_preview.py text eol=lf
+workshop/* text eol=lf
+tools/build_panel.py text eol=lf
+tests/panel.lua text eol=lf
+examples/panel_demo.lua text eol=lf

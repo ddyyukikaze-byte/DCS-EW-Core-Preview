@@ -2,6 +2,10 @@
 
 [English overview](../README.md) · [中文首页](../README.zh-CN.md) · [Publication notice / 发布说明](../PUBLICATION-NOTICE.md)
 
+Build a standalone panel with a synthetic host in the [KITE workshop](BUILD-YOUR-OWN.md). See the [engineering notes](ENGINEERING.md) for the development build.
+
+用[面板教程](BUILD-YOUR-OWN.zh-CN.md)构建独立面板并接入模拟宿主。完整开发版的模块分工与验收过程见[工程笔记](ENGINEERING.zh-CN.md)。
+
 ## Run / 运行
 
 Use Python 3.9+ and the Lua 5.1 runtime in `lupa==2.8`. Run these commands from the repository root. Only dependency installation needs network access if the package is not cached.

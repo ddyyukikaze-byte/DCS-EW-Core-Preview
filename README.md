@@ -6,6 +6,18 @@
 
 > This repository contains selected source files. The aircraft MOD, simulator adapters and perception-effect backend remain outside the preview. There is no installable aircraft here.
 
+## Build a display for your own aircraft project
+
+Start with the **[KITE workshop](docs/BUILD-YOUR-OWN.md)**. Build a standalone Lua panel, change its profile and connect a synthetic host. The exercise covers page turns, power loss, session changes and redraws. The [engineering notes](docs/ENGINEERING.md) explain how the development project handled cockpit surfaces, input readback, game resources, multiplayer state and dependencies that cannot be bundled.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python tools/build_panel.py
+python tools/run_example.py panel_demo.lua
+```
+
+The builder runs [17 panel checks](tests/panel.lua) before writing `build/panel.lua`. This local artifact contains just the panel and its profile. The [publication notice](PUBLICATION-NOTICE.md) still applies.
+
 ## Run the preview
 
 From the repository root, use Python 3.9+ with the pinned Lupa dependency.
@@ -45,7 +57,7 @@ The project team attributes this interaction to the perception-layer effect. The
 
 | Area | Status |
 | --- | --- |
-| Public preview | Selected Lua 5.1 support modules, two synthetic examples, regression tests and a local report |
+| Public preview | Lua 5.1 support modules, two replay examples, a panel workshop, regression tests and a local report |
 | Full development build | Aircraft displays, runtime integration and simulator effects developed separately. Compatibility with DCS versions, multiplayer and integrity checks cannot be inferred from these tests. |
 | Aircraft distribution | Aircraft assets, flight model, CJS content, official DCS files, native binaries, captures and logs are excluded. |
 
