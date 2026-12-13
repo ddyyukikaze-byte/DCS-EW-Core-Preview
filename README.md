@@ -1,34 +1,52 @@
-# DCS-EW-Core — Project Preview
+# DCS-EW-Core · Public preview
 
-**Perception-layer electronic warfare simulation for DCS.**
+[简体中文](README.zh-CN.md) · [Lua API and examples](docs/CODE-PREVIEW.md) · [Publication scope](PUBLICATION-NOTICE.md)
 
-[简体中文](README.zh-CN.md) · [Publication scope](PUBLICATION-NOTICE.md)
+**An offline look at the Lua support code behind the EA-18G project for DCS.** Replay five synthetic snapshots, inspect the output of the planning API and see what happens when the input expires. The example runs without DCS.
 
-> Source code, interface documentation and tests are still being organized, checked for redistribution rights and reviewed to remove sensitive or potentially dangerous information. Necessary files will be added in stages once those checks are complete. This preview contains selected Lua support components, a synthetic example, offline checks, project descriptions and conceptual diagrams; it is not a complete runnable EW core or an installable aircraft MOD. No source-code release date is committed.
+> This repository contains selected source files. The aircraft MOD, simulator adapters and perception-effect backend remain outside the preview. There is no installable aircraft here.
 
-## The main contribution
+## Run the preview
 
-The full development project applies simulated electronic attack to the information processed by the game. Existing DCS systems then continue target selection, tracking, guidance and other behavior using the available information. This separation reduces dependence on writing a preset behavior response for every intended EW result.
+From the repository root, use Python 3.9+ with the pinned Lupa dependency.
 
-A behavior-script example tells an AI which action to perform. The perception-layer design changes the information available to the simulator, leaving downstream behavior to its native systems. This is a conceptual comparison, not a claim that every community EW mod uses the same mechanism.
+```sh
+python -m pip install -r requirements-dev.txt
+python tools/check_preview.py --report
+```
 
-![Behavior-script and perception-layer EW comparison](docs/architecture-en.svg)
+Open **`preview.html`** locally. Choose **1 s** to see a row with an unknown value, **4 s** to see it disappear and **5 s** to see it return. The page is self-contained and uses the Lua output from your run.
 
-## Project and release status
+| Example | What to look for |
+| --- | --- |
+| [Frame replay](examples/frame_replay.lua) | A missing value (`UNKNOWN`) and a missing row (`ABSENT`) have distinct meanings. |
+| [Custom aircraft](examples/custom_aircraft.lua) | Three plans on the first tick, zero on the stale tick. Both show `UNAVAILABLE` and zero applied effects. |
 
-- **Full development build:** perception-layer effects and native downstream interactions have been exercised in DCS. This does not establish correctness across all versions, targets or multiplayer configurations.
-- **Architecture:** the EW core has been separated from its first aircraft application, EA-18G. Modular boundaries support separate maintenance; complete cross-aircraft integration is not being promised in this preview.
-- **Supporting avionics:** RWR/ES information handling, sensor fusion and automated management support the aircraft workflow. Sensor fusion is not presented as unique to this project or its principal contribution.
-- **This distribution:** selected Lua support modules, a synthetic example and offline checks are now available. See the [source preview and run instructions](docs/CODE-PREVIEW.md). The actual perception-effect backend is not included; additional files remain under review.
+The checker verifies [eight original files](SOURCE_PROVENANCE.json) and runs [10 original](tests/developer.lua) and [17 additional](tests/frames.lua) checks. See the [developer guide](docs/CODE-PREVIEW.md) for the Lua entry point, expected output and troubleshooting.
 
-## Observed game interaction
+## Why the full project exists
 
-During the continuous-electronic-attack R118 trial, a red R-77 lost lock on the player aircraft while electronic attack was enabled, acquired a red F-15C and produced a native HIT. Review of the scenario found no script prescribing that retarget or friendly hit. The project's in-game validation identifies this as emergent friendly fire caused by effective perception-layer electronic attack. The EW core changed the information available to the game; native DCS logic then produced the retargeting and friendly hit without a prescribed behavior script. This demonstrates the core's engineering value: enabling dynamic game interactions by acting on perception, rather than specifying the final behavior. This is a DCS observation, not a claim about real weapons.
+A behavior script can prescribe a particular action. The full project explores what happens when the simulator receives different information and its own systems decide the outcome. EA-18G is the first aircraft application of the separated core. The public modules cover input processing and planning. They stop before game execution.
 
-## What will be added
+<details>
+<summary>Compare the two approaches in the full project diagram</summary>
 
-After reviewing provenance, redistribution rights, and sensitive or potentially dangerous information, additional source files, interface explanations, synthetic-data examples, tests and compatibility notes will be added in stages. The objective is a developer entry point that explains what the released components do, how to run their examples and which game adapters remain unavailable. Publication of additional files remains pending review.
+![Conceptual comparison of behavior scripting and perception-layer simulation](docs/architecture-en.svg)
 
-EA-18G is the first aircraft application. A downloadable MOD must wait for separation of CJS and other restricted content. No CJS assets, DCS official files, native game adapters, binaries, raw logs or gameplay recordings are included here. The final source-code license remains undecided.
+</details>
 
-All capabilities describe DCS gameplay simulation, not validated real electronic-warfare systems. See [publication scope and rights](PUBLICATION-NOTICE.md).
+### A historical DCS observation
+
+In the R118 development trial, a red R-77 lost its lock on the player, acquired a red F-15C and generated a native HIT event while electronic attack was active. The scenario review found no script prescribing that retarget or friendly hit.
+
+The project team attributes this interaction to the perception-layer effect. The record establishes the event sequence, but lacks an independent measurement isolating the cause of that individual retarget. The offline examples cannot reproduce R118 or establish a success rate. This observation describes DCS gameplay only.
+
+## Project boundaries
+
+| Area | Status |
+| --- | --- |
+| Public preview | Selected Lua 5.1 support modules, two synthetic examples, regression tests and a local report |
+| Full development build | Aircraft displays, runtime integration and simulator effects developed separately. Compatibility with DCS versions, multiplayer and integrity checks cannot be inferred from these tests. |
+| Aircraft distribution | Aircraft assets, flight model, CJS content, official DCS files, native binaries, captures and logs are excluded. |
+
+Further publication depends on provenance, redistribution and sensitive-content review. No release date or final source license has been set. See the [publication notice](PUBLICATION-NOTICE.md).

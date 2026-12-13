@@ -1,0 +1,16 @@
+# Preserve the original bytes of the files in SOURCE_PROVENANCE.json.
+# Some upstream files use CRLF and others LF, even within one directory.
+src/**/*.lua -text
+examples/custom_aircraft.lua -text
+tests/developer.lua -text
+tools/run_example.py -text
+requirements-dev.txt -text
+
+*.svg text eol=lf
+README*.md text eol=lf
+docs/*.md text eol=lf
+examples/frame_replay.lua text eol=lf
+tests/frames.lua text eol=lf
+*.yml text eol=lf
+*.html text eol=lf
+tools/check_preview.py text eol=lf

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCS-EW-Core · Offline replay / 离线回放</title>
+<style>
+* { box-sizing:border-box }
+body { background:#0b1624; color:#e9f3fb; font:16px/1.55 system-ui,sans-serif; margin:0 }
+main { margin:auto; max-width:960px; padding:5vh 4vw }
+header, footer, p { color:#afc4d7 }
+header, b, td, output { font-family:ui-monospace,Consolas,monospace }
+header { letter-spacing:.09em; font-size:.9rem }
+h1, h2 { line-height:1.25; margin:.6em 0 }
+h1 { font-size:clamp(1.75rem,5vw,2.7rem) }
+h2 { font-size:1.2rem; margin-top:2rem }
+nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:.45rem }
+button { font:inherit; font-size:.85rem; color:inherit; border:1px solid #40566d; border-radius:6px; background:#14283b; text-align:left; padding:.8rem; cursor:pointer }
+button:hover, button:focus-visible { border-color:#70e3ce }
+button[aria-pressed=true] { background:#70e3ce; color:#0b2330 }
+b { display:block; font-size:1.2rem; margin-bottom:.25rem }
+article { border-left:3px solid #70e3ce; background:#102134; padding:1rem 1.3rem; margin:1rem 0 }
+article p { margin:.25rem 0 }
+output { color:#70e3ce; font-size:1.25rem }
+table { width:100%; border-collapse:collapse; font-size:clamp(.76rem,2.6vw,1rem) }
+td, th { text-align:left; border-bottom:1px solid #344859; padding:.65rem .25rem }
+th { font-weight:500; color:#afc4d7 }
+footer { margin-top:1.5rem; font-size:.9rem }
+</style>
+<main>
+<header>DCS-EW-CORE &nbsp; / &nbsp; LUA 5.1 &nbsp; / &nbsp; OFFLINE</header>
+<h1>Frame replay <span lang="zh">逐帧回放</span></h1>
+<p>Select a snapshot to inspect ROW_A. <span lang="zh">选择时间点，查看同一条记录的状态。</span></p>
+<nav aria-label="Snapshots / 快照">$steps</nav>
+<article aria-live="polite">
+<output></output>
+<p id="en"></p>
+<p id="zh" lang="zh"></p>
+</article>
+<h2>Custom aircraft <span lang="zh">独立飞机示例</span></h2>
+<table>
+<thead><tr><th>Tick / 帧</th><th>Plans / 计划</th><th>Backend / 后台</th><th>Applied / 执行</th></tr></thead>
+<tbody>$results</tbody>
+</table>
+<footer>Two separate synthetic examples. No connection to DCS.<br>
+<span lang="zh">两组数据分别来自独立的模拟示例。未连接 DCS，计划数量不表示游戏效果。</span></footer>
+</main>
+<script>
+const buttons = document.querySelectorAll("nav button");
+function selectFrame(button) {
+  for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+  document.querySelector("output").textContent = "ROW_A  /  " + button.dataset.status;
+  for (const lang of ["en", "zh"]) document.getElementById(lang).textContent = button.dataset[lang];
+}
+for (const item of buttons) item.addEventListener("click", () => selectFrame(item));
+selectFrame(buttons[0]);
+</script>
+</html>
