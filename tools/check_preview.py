@@ -1,5 +1,4 @@
 """Offline Lua 5.1 checks for the selected preview; never starts DCS."""
-import argparse
 import hashlib
 import json
 import os
@@ -38,19 +37,11 @@ def run(script):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", action="store_true",
-                        help="Write an interactive offline preview.html in the repository root")
-    args = parser.parse_args()
     os.chdir(ROOT)
     verify_sources(ROOT)
     run("tests/developer.lua")
-    frames = run("tests/frames.lua")
-    if args.report:
-        from report import write_report
-
-        write_report(ROOT, frames, run("examples/custom_aircraft.lua"))
-        print("REPORT=preview.html")
+    run("tests/frames.lua")
+    run("tests/backend_boundary.lua")
     print("PREVIEW_CHECKS_PASSED")
 
 

@@ -37,4 +37,3 @@ local second = api.fuse(frame, 1, 'OWN')
 check(second.tracks.A.distanceStatus == 'UNKNOWN', 'state shared across snapshots')
 check(#api.plan(second) == 0, 'unclassified row created a plan')
 print('FRAME_CHECKS=' .. count)
-return replay
